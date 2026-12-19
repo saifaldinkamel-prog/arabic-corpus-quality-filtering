@@ -1,0 +1,1 @@
+{"lines": 83062773, "distinct": 56697780, "characters": 15465499657, "len_ge_50": 70838220, "arabic_ge_50pct": 81457196, "digits_le_20pct": 81713292, "no_url": 83020088, "kept": 53726278, "cores": 2, "seconds": 1536.6, "files": 5, "spark": "3.5.3"}

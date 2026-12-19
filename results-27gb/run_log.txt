@@ -1,0 +1,44 @@
+[2026-12-19T19:19:24Z] input s3://fw2-arb-sample-110936969125/arabic-raw-text/combined.txt size=49253796007 bytes
+[2026-12-19T19:22:19Z] progress docs=2,000,000 bytes_read~2,078,043,407 elapsed=175s rate=11.8 MB/s
+[2026-12-19T19:23:11Z] progress docs=4,000,000 bytes_read~2,793,125,646 elapsed=227s rate=12.3 MB/s
+[2026-12-19T19:24:01Z] progress docs=6,000,000 bytes_read~3,507,864,033 elapsed=277s rate=12.7 MB/s
+[2026-12-19T19:24:51Z] progress docs=8,000,000 bytes_read~4,222,880,895 elapsed=327s rate=12.9 MB/s
+[2026-12-19T19:25:41Z] progress docs=10,000,000 bytes_read~4,938,922,921 elapsed=378s rate=13.1 MB/s
+[2026-12-19T19:26:47Z] progress docs=12,000,000 bytes_read~5,964,229,210 elapsed=443s rate=13.5 MB/s
+[2026-12-19T19:29:41Z] progress docs=14,000,000 bytes_read~9,195,826,915 elapsed=617s rate=14.9 MB/s
+[2026-12-19T19:30:37Z] progress docs=16,000,000 bytes_read~10,032,960,135 elapsed=674s rate=14.9 MB/s
+[2026-12-19T19:31:43Z] progress docs=18,000,000 bytes_read~11,175,129,640 elapsed=740s rate=15.1 MB/s
+[2026-12-19T19:32:06Z] progress docs=20,000,000 bytes_read~11,416,190,704 elapsed=763s rate=15.0 MB/s
+[2026-12-19T19:32:30Z] progress docs=22,000,000 bytes_read~11,644,249,346 elapsed=786s rate=14.8 MB/s
+[2026-12-19T19:32:53Z] progress docs=24,000,000 bytes_read~11,868,489,307 elapsed=809s rate=14.7 MB/s
+[2026-12-19T19:33:12Z] progress docs=26,000,000 bytes_read~12,025,569,080 elapsed=829s rate=14.5 MB/s
+[2026-12-19T19:33:34Z] progress docs=28,000,000 bytes_read~12,214,299,903 elapsed=850s rate=14.4 MB/s
+[2026-12-19T19:34:11Z] progress docs=30,000,000 bytes_read~12,720,564,034 elapsed=887s rate=14.3 MB/s
+[2026-12-19T19:34:45Z] progress docs=32,000,000 bytes_read~13,171,304,354 elapsed=922s rate=14.3 MB/s
+[2026-12-19T19:35:18Z] progress docs=34,000,000 bytes_read~13,591,208,798 elapsed=955s rate=14.2 MB/s
+[2026-12-19T19:35:52Z] progress docs=36,000,000 bytes_read~14,013,548,717 elapsed=988s rate=14.2 MB/s
+[2026-12-19T19:36:23Z] progress docs=38,000,000 bytes_read~14,410,139,495 elapsed=1019s rate=14.1 MB/s
+[2026-12-19T19:36:54Z] progress docs=40,000,000 bytes_read~14,801,460,586 elapsed=1051s rate=14.1 MB/s
+[2026-12-19T19:37:28Z] progress docs=42,000,000 bytes_read~15,217,669,609 elapsed=1084s rate=14.0 MB/s
+[2026-12-19T19:38:01Z] progress docs=44,000,000 bytes_read~15,644,818,117 elapsed=1117s rate=14.0 MB/s
+[2026-12-19T19:38:34Z] progress docs=46,000,000 bytes_read~16,059,302,052 elapsed=1150s rate=14.0 MB/s
+[2026-12-19T19:39:09Z] progress docs=48,000,000 bytes_read~16,526,771,705 elapsed=1185s rate=13.9 MB/s
+[2026-12-19T19:39:42Z] progress docs=50,000,000 bytes_read~16,952,677,882 elapsed=1219s rate=13.9 MB/s
+[2026-12-19T19:40:22Z] progress docs=52,000,000 bytes_read~17,522,281,045 elapsed=1259s rate=13.9 MB/s
+[2026-12-19T19:41:03Z] progress docs=54,000,000 bytes_read~18,090,517,620 elapsed=1299s rate=13.9 MB/s
+[2026-12-19T19:41:42Z] progress docs=56,000,000 bytes_read~18,617,377,840 elapsed=1339s rate=13.9 MB/s
+[2026-12-19T19:42:21Z] progress docs=58,000,000 bytes_read~19,132,016,688 elapsed=1377s rate=13.9 MB/s
+[2026-12-19T19:42:59Z] progress docs=60,000,000 bytes_read~19,650,192,654 elapsed=1416s rate=13.9 MB/s
+[2026-12-19T19:43:38Z] progress docs=62,000,000 bytes_read~20,170,395,278 elapsed=1455s rate=13.9 MB/s
+[2026-12-19T19:44:17Z] progress docs=64,000,000 bytes_read~20,694,544,844 elapsed=1494s rate=13.9 MB/s
+[2026-12-19T19:44:57Z] progress docs=66,000,000 bytes_read~21,227,273,576 elapsed=1534s rate=13.8 MB/s
+[2026-12-19T19:45:37Z] progress docs=68,000,000 bytes_read~21,758,397,538 elapsed=1573s rate=13.8 MB/s
+[2026-12-19T19:46:17Z] progress docs=70,000,000 bytes_read~22,290,290,714 elapsed=1613s rate=13.8 MB/s
+[2026-12-19T19:47:02Z] progress docs=72,000,000 bytes_read~22,945,902,828 elapsed=1658s rate=13.8 MB/s
+[2026-12-19T19:47:55Z] progress docs=74,000,000 bytes_read~23,780,535,150 elapsed=1712s rate=13.9 MB/s
+[2026-12-19T19:48:51Z] progress docs=76,000,000 bytes_read~24,638,627,848 elapsed=1767s rate=13.9 MB/s
+[2026-12-19T19:49:46Z] progress docs=78,000,000 bytes_read~25,505,144,683 elapsed=1823s rate=14.0 MB/s
+[2026-12-19T19:50:42Z] progress docs=80,000,000 bytes_read~26,368,381,872 elapsed=1879s rate=14.0 MB/s
+[2026-12-19T19:51:39Z] progress docs=82,000,000 bytes_read~27,249,513,087 elapsed=1936s rate=14.1 MB/s
+[2026-12-19T19:52:14Z] stats written: docs=83,062,773 chars=15,465,499,657 runtime=1970s
+[2026-12-19T19:52:14Z] dashboard.html written

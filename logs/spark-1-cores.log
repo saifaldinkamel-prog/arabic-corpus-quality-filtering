@@ -1,0 +1,333 @@
++ B=fw2-arb-sample-110936969125
++ R=eu-north-1
++ export HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/local/bin
++ HOME=/root
++ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/usr/local/bin
++ OUT=s3://fw2-arb-sample-110936969125/results-spark-27gb
++ shutdown -h +150
+Shutdown scheduled for Sat 2026-12-19 22:21:35 UTC, use 'shutdown -c' to cancel.
++ date -u
+Sat Dec 19 19:51:35 UTC 2026
++ nproc
+2
++ free -g
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           7           0           0           7
+Swap:              0           0           0
++ dnf install -y java-17-amazon-corretto-headless python3-pip
+Amazon Linux 2023 repository                     83 MB/s |  96 MB     00:01    
+Amazon Linux 2023 Kernel Livepatch repository   865 kB/s | 122 kB     00:00    
+Dependencies resolved.
+=========================================================================================
+ Package                            Arch    Version                    Repository    Size
+=========================================================================================
+Installing:
+ java-17-amazon-corretto-headless   x86_64  1:17.0.21.1.2-1.amzn2023.1 amazonlinux   91 M
+ python3-pip                        noarch  21.3.1-2.amzn2023.0.22     amazonlinux  1.8 M
+Installing dependencies:
+ cairo                              x86_64  1.18.0-4.amzn2023.0.3      amazonlinux  717 k
+ fonts-filesystem                   noarch  1:2.0.5-12.amzn2023.0.2    amazonlinux  9.5 k
+ google-noto-fonts-common           noarch  20240401-1.amzn2023.0.2    amazonlinux   17 k
+ google-noto-sans-vf-fonts          noarch  20240401-1.amzn2023.0.2    amazonlinux  593 k
+ graphite2                          x86_64  1.3.14-7.amzn2023.0.3      amazonlinux   97 k
+ harfbuzz                           x86_64  7.0.0-2.amzn2023.0.2       amazonlinux  873 k
+ javapackages-filesystem            noarch  6.0.0-7.amzn2023.0.6       amazonlinux   12 k
+ langpacks-core-font-en             noarch  3.0-21.amzn2023.0.4        amazonlinux   10 k
+ libX11                             x86_64  1.8.10-2.amzn2023.0.4      amazonlinux  655 k
+ libX11-common                      noarch  1.8.10-2.amzn2023.0.4      amazonlinux  144 k
+ libXau                             x86_64  1.0.11-6.amzn2023.0.1      amazonlinux   33 k
+ libXext                            x86_64  1.3.6-1.amzn2023.0.1       amazonlinux   42 k
+ libXrender                         x86_64  0.9.11-6.amzn2023.0.2      amazonlinux   28 k
+ libbrotli                          x86_64  1.1.0-1.amzn2023.0.2       amazonlinux  333 k
+ libjpeg-turbo                      x86_64  2.1.4-2.amzn2023.0.5       amazonlinux  190 k
+ libpng                             x86_64  2:1.6.37-10.amzn2023.0.14  amazonlinux  128 k
+ libxcb                             x86_64  1.17.0-1.amzn2023.0.1      amazonlinux  235 k
+ pixman                             x86_64  0.43.4-1.amzn2023.0.4      amazonlinux  296 k
+ xml-common                         noarch  0.6.3-56.amzn2023.0.2      amazonlinux   32 k
+Installing weak dependencies:
+ alsa-lib                           x86_64  1.2.7.2-1.amzn2023.0.6     amazonlinux  502 k
+ dejavu-sans-fonts                  noarch  2.37-16.amzn2023.0.2       amazonlinux  1.3 M
+ dejavu-sans-mono-fonts             noarch  2.37-16.amzn2023.0.2       amazonlinux  467 k
+ dejavu-serif-fonts                 noarch  2.37-16.amzn2023.0.2       amazonlinux  1.0 M
+ fontconfig                         x86_64  2.13.94-2.amzn2023.0.2     amazonlinux  273 k
+ freetype                           x86_64  2.13.2-5.amzn2023.0.2      amazonlinux  422 k
+ libxcrypt-compat                   x86_64  4.4.33-7.amzn2023          amazonlinux   92 k
+
+Transaction Summary
+=========================================================================================
+Install  28 Packages
+
+Total download size: 102 M
+Installed size: 272 M
+Downloading Packages:
+(1/28): dejavu-sans-fonts-2.37-16.amzn2023.0.2.  44 MB/s | 1.3 MB     00:00    
+(2/28): cairo-1.18.0-4.amzn2023.0.3.x86_64.rpm   20 MB/s | 717 kB     00:00    
+(3/28): alsa-lib-1.2.7.2-1.amzn2023.0.6.x86_64.  13 MB/s | 502 kB     00:00    
+(4/28): dejavu-sans-mono-fonts-2.37-16.amzn2023  19 MB/s | 467 kB     00:00    
+(5/28): dejavu-serif-fonts-2.37-16.amzn2023.0.2  34 MB/s | 1.0 MB     00:00    
+(6/28): fontconfig-2.13.94-2.amzn2023.0.2.x86_6 9.0 MB/s | 273 kB     00:00    
+(7/28): fonts-filesystem-2.0.5-12.amzn2023.0.2. 385 kB/s | 9.5 kB     00:00    
+(8/28): google-noto-fonts-common-20240401-1.amz 770 kB/s |  17 kB     00:00    
+(9/28): freetype-2.13.2-5.amzn2023.0.2.x86_64.r  15 MB/s | 422 kB     00:00    
+(10/28): google-noto-sans-vf-fonts-20240401-1.a  18 MB/s | 593 kB     00:00    
+(11/28): graphite2-1.3.14-7.amzn2023.0.3.x86_64 2.9 MB/s |  97 kB     00:00    
+(12/28): harfbuzz-7.0.0-2.amzn2023.0.2.x86_64.r  25 MB/s | 873 kB     00:00    
+(13/28): langpacks-core-font-en-3.0-21.amzn2023 473 kB/s |  10 kB     00:00    
+(14/28): javapackages-filesystem-6.0.0-7.amzn20 406 kB/s |  12 kB     00:00    
+(15/28): libX11-1.8.10-2.amzn2023.0.4.x86_64.rp  25 MB/s | 655 kB     00:00    
+(16/28): libX11-common-1.8.10-2.amzn2023.0.4.no 5.2 MB/s | 144 kB     00:00    
+(17/28): libXau-1.0.11-6.amzn2023.0.1.x86_64.rp 1.3 MB/s |  33 kB     00:00    
+(18/28): libXext-1.3.6-1.amzn2023.0.1.x86_64.rp 1.7 MB/s |  42 kB     00:00    
+(19/28): libXrender-0.9.11-6.amzn2023.0.2.x86_6 1.0 MB/s |  28 kB     00:00    
+(20/28): libbrotli-1.1.0-1.amzn2023.0.2.x86_64.  11 MB/s | 333 kB     00:00    
+(21/28): libjpeg-turbo-2.1.4-2.amzn2023.0.5.x86 5.4 MB/s | 190 kB     00:00    
+(22/28): libpng-1.6.37-10.amzn2023.0.14.x86_64. 4.0 MB/s | 128 kB     00:00    
+(23/28): libxcb-1.17.0-1.amzn2023.0.1.x86_64.rp 9.8 MB/s | 235 kB     00:00    
+(24/28): libxcrypt-compat-4.4.33-7.amzn2023.x86 3.8 MB/s |  92 kB     00:00    
+(25/28): pixman-0.43.4-1.amzn2023.0.4.x86_64.rp 8.7 MB/s | 296 kB     00:00    
+(26/28): python3-pip-21.3.1-2.amzn2023.0.22.noa  50 MB/s | 1.8 MB     00:00    
+(27/28): xml-common-0.6.3-56.amzn2023.0.2.noarc 1.3 MB/s |  32 kB     00:00    
+(28/28): java-17-amazon-corretto-headless-17.0.  80 MB/s |  91 MB     00:01    
+--------------------------------------------------------------------------------
+Total                                            78 MB/s | 102 MB     00:01     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : fonts-filesystem-1:2.0.5-12.amzn2023.0.2.noarch       1/28 
+  Installing       : dejavu-sans-mono-fonts-2.37-16.amzn2023.0.2.noarch    2/28 
+  Installing       : dejavu-sans-fonts-2.37-16.amzn2023.0.2.noarch         3/28 
+  Installing       : libpng-2:1.6.37-10.amzn2023.0.14.x86_64               4/28 
+  Installing       : dejavu-serif-fonts-2.37-16.amzn2023.0.2.noarch        5/28 
+  Running scriptlet: xml-common-0.6.3-56.amzn2023.0.2.noarch               6/28 
+  Installing       : xml-common-0.6.3-56.amzn2023.0.2.noarch               6/28 
+  Installing       : pixman-0.43.4-1.amzn2023.0.4.x86_64                   7/28 
+  Installing       : libxcrypt-compat-4.4.33-7.amzn2023.x86_64             8/28 
+  Installing       : libjpeg-turbo-2.1.4-2.amzn2023.0.5.x86_64             9/28 
+  Installing       : libbrotli-1.1.0-1.amzn2023.0.2.x86_64                10/28 
+  Installing       : libXau-1.0.11-6.amzn2023.0.1.x86_64                  11/28 
+  Installing       : libxcb-1.17.0-1.amzn2023.0.1.x86_64                  12/28 
+  Installing       : libX11-common-1.8.10-2.amzn2023.0.4.noarch           13/28 
+  Installing       : libX11-1.8.10-2.amzn2023.0.4.x86_64                  14/28 
+  Installing       : libXext-1.3.6-1.amzn2023.0.1.x86_64                  15/28 
+  Installing       : libXrender-0.9.11-6.amzn2023.0.2.x86_64              16/28 
+  Installing       : javapackages-filesystem-6.0.0-7.amzn2023.0.6.noarc   17/28 
+  Installing       : graphite2-1.3.14-7.amzn2023.0.3.x86_64               18/28 
+  Installing       : google-noto-fonts-common-20240401-1.amzn2023.0.2.n   19/28 
+  Installing       : google-noto-sans-vf-fonts-20240401-1.amzn2023.0.2.   20/28 
+  Installing       : langpacks-core-font-en-3.0-21.amzn2023.0.4.noarch    21/28 
+  Installing       : cairo-1.18.0-4.amzn2023.0.3.x86_64                   22/28 
+  Installing       : harfbuzz-7.0.0-2.amzn2023.0.2.x86_64                 23/28 
+  Installing       : freetype-2.13.2-5.amzn2023.0.2.x86_64                24/28 
+  Installing       : fontconfig-2.13.94-2.amzn2023.0.2.x86_64             25/28 
+  Running scriptlet: fontconfig-2.13.94-2.amzn2023.0.2.x86_64             25/28 
+  Installing       : alsa-lib-1.2.7.2-1.amzn2023.0.6.x86_64               26/28 
+  Installing       : java-17-amazon-corretto-headless-1:17.0.21.1.2-1.a   27/28 
+  Running scriptlet: java-17-amazon-corretto-headless-1:17.0.21.1.2-1.a   27/28 
+  Installing       : python3-pip-21.3.1-2.amzn2023.0.22.noarch            28/28 
+  Running scriptlet: fontconfig-2.13.94-2.amzn2023.0.2.x86_64             28/28 
+  Running scriptlet: python3-pip-21.3.1-2.amzn2023.0.22.noarch            28/28 
+  Verifying        : alsa-lib-1.2.7.2-1.amzn2023.0.6.x86_64                1/28 
+  Verifying        : cairo-1.18.0-4.amzn2023.0.3.x86_64                    2/28 
+  Verifying        : dejavu-sans-fonts-2.37-16.amzn2023.0.2.noarch         3/28 
+  Verifying        : dejavu-sans-mono-fonts-2.37-16.amzn2023.0.2.noarch    4/28 
+  Verifying        : dejavu-serif-fonts-2.37-16.amzn2023.0.2.noarch        5/28 
+  Verifying        : fontconfig-2.13.94-2.amzn2023.0.2.x86_64              6/28 
+  Verifying        : fonts-filesystem-1:2.0.5-12.amzn2023.0.2.noarch       7/28 
+  Verifying        : freetype-2.13.2-5.amzn2023.0.2.x86_64                 8/28 
+  Verifying        : google-noto-fonts-common-20240401-1.amzn2023.0.2.n    9/28 
+  Verifying        : google-noto-sans-vf-fonts-20240401-1.amzn2023.0.2.   10/28 
+  Verifying        : graphite2-1.3.14-7.amzn2023.0.3.x86_64               11/28 
+  Verifying        : harfbuzz-7.0.0-2.amzn2023.0.2.x86_64                 12/28 
+  Verifying        : java-17-amazon-corretto-headless-1:17.0.21.1.2-1.a   13/28 
+  Verifying        : javapackages-filesystem-6.0.0-7.amzn2023.0.6.noarc   14/28 
+  Verifying        : langpacks-core-font-en-3.0-21.amzn2023.0.4.noarch    15/28 
+  Verifying        : libX11-1.8.10-2.amzn2023.0.4.x86_64                  16/28 
+  Verifying        : libX11-common-1.8.10-2.amzn2023.0.4.noarch           17/28 
+  Verifying        : libXau-1.0.11-6.amzn2023.0.1.x86_64                  18/28 
+  Verifying        : libXext-1.3.6-1.amzn2023.0.1.x86_64                  19/28 
+  Verifying        : libXrender-0.9.11-6.amzn2023.0.2.x86_64              20/28 
+  Verifying        : libbrotli-1.1.0-1.amzn2023.0.2.x86_64                21/28 
+  Verifying        : libjpeg-turbo-2.1.4-2.amzn2023.0.5.x86_64            22/28 
+  Verifying        : libpng-2:1.6.37-10.amzn2023.0.14.x86_64              23/28 
+  Verifying        : libxcb-1.17.0-1.amzn2023.0.1.x86_64                  24/28 
+  Verifying        : libxcrypt-compat-4.4.33-7.amzn2023.x86_64            25/28 
+  Verifying        : pixman-0.43.4-1.amzn2023.0.4.x86_64                  26/28 
+  Verifying        : python3-pip-21.3.1-2.amzn2023.0.22.noarch            27/28 
+  Verifying        : xml-common-0.6.3-56.amzn2023.0.2.noarch              28/28================================================================================
+WARNING:
+  A newer release of "Amazon Linux" is available.
+
+  Available Versions:
+
+  Version 2023.12.20261218:
+    Run the following command to upgrade to 2023.12.20261218:
+
+      dnf upgrade --releasever=2023.12.20261218
+
+    Release notes:
+     https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261218.html
+
+  Version 2023.12.20261219:
+    Run the following command to upgrade to 2023.12.20261219:
+
+      dnf upgrade --releasever=2023.12.20261219
+
+    Release notes:
+     https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261219.html
+
+================================================================================
+ 
+
+Installed:
+  alsa-lib-1.2.7.2-1.amzn2023.0.6.x86_64                                        
+  cairo-1.18.0-4.amzn2023.0.3.x86_64                                            
+  dejavu-sans-fonts-2.37-16.amzn2023.0.2.noarch                                 
+  dejavu-sans-mono-fonts-2.37-16.amzn2023.0.2.noarch                            
+  dejavu-serif-fonts-2.37-16.amzn2023.0.2.noarch                                
+  fontconfig-2.13.94-2.amzn2023.0.2.x86_64                                      
+  fonts-filesystem-1:2.0.5-12.amzn2023.0.2.noarch                               
+  freetype-2.13.2-5.amzn2023.0.2.x86_64                                         
+  google-noto-fonts-common-20240401-1.amzn2023.0.2.noarch                       
+  google-noto-sans-vf-fonts-20240401-1.amzn2023.0.2.noarch                      
+  graphite2-1.3.14-7.amzn2023.0.3.x86_64                                        
+  harfbuzz-7.0.0-2.amzn2023.0.2.x86_64                                          
+  java-17-amazon-corretto-headless-1:17.0.21.1.2-1.amzn2023.1.x86_64            
+  javapackages-filesystem-6.0.0-7.amzn2023.0.6.noarch                           
+  langpacks-core-font-en-3.0-21.amzn2023.0.4.noarch                             
+  libX11-1.8.10-2.amzn2023.0.4.x86_64                                           
+  libX11-common-1.8.10-2.amzn2023.0.4.noarch                                    
+  libXau-1.0.11-6.amzn2023.0.1.x86_64                                           
+  libXext-1.3.6-1.amzn2023.0.1.x86_64                                           
+  libXrender-0.9.11-6.amzn2023.0.2.x86_64                                       
+  libbrotli-1.1.0-1.amzn2023.0.2.x86_64                                         
+  libjpeg-turbo-2.1.4-2.amzn2023.0.5.x86_64                                     
+  libpng-2:1.6.37-10.amzn2023.0.14.x86_64                                       
+  libxcb-1.17.0-1.amzn2023.0.1.x86_64                                           
+  libxcrypt-compat-4.4.33-7.amzn2023.x86_64                                     
+  pixman-0.43.4-1.amzn2023.0.4.x86_64                                           
+  python3-pip-21.3.1-2.amzn2023.0.22.noarch                                     
+  xml-common-0.6.3-56.amzn2023.0.2.noarch                                       
+
+Complete!
++ pip3 install --quiet pyspark==3.5.3
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
++ mkdir -p /data/parts /data/events /data/tmp
++ cd /data
++ aws s3 cp s3://fw2-arb-sample-110936969125/code-27gb/spark_filter.py . --region eu-north-1
+Completed 2.5 KiB/2.5 KiB (59.5 KiB/s) with 1 file(s) remainingdownload: s3://fw2-arb-sample-110936969125/code-27gb/spark_filter.py to ./spark_filter.py
++ aws s3 cp s3://fw2-arb-sample-110936969125/arabic-raw-text/combined.txt - --region eu-north-1
++ head -c 27850000000
++ split -C 6962500000 -d - parts/p
++ ls -l parts
+total 27197280
+-rw-r--r--. 1 root root 6962499084 Dec 19 19:53 p00
+-rw-r--r--. 1 root root 6962499762 Dec 19 19:53 p01
+-rw-r--r--. 1 root root 6962499939 Dec 19 19:54 p02
+-rw-r--r--. 1 root root 6962499995 Dec 19 19:55 p03
+-rw-r--r--. 1 root root       1220 Dec 19 19:55 p04
++ up
++ aws s3 cp /var/log/spark27.log s3://fw2-arb-sample-110936969125/logs-27gb/spark-1-cores.log --region eu-north-1 --only-show-errors
++ P=(parts/p*)
++ for n in 1 2 ${#P[@]}
++ echo 3
++ spark-submit --master 'local[1]' --driver-memory 5g --conf spark.local.dir=/data/tmp --conf spark.eventLog.enabled=true --conf spark.eventLog.dir=file:/data/events spark_filter.py 1 5g out-1-1.json parts/p00
+26/12/19 19:55:52 INFO SparkContext: Running Spark version 3.5.3
+26/12/19 19:55:52 INFO SparkContext: OS info Linux, 6.18.65-133.195.amzn2023.x86_64, amd64
+26/12/19 19:55:52 INFO SparkContext: Java version 17.0.21.1
+26/12/19 19:55:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/19 19:55:52 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/19 19:55:52 INFO ResourceUtils: ==============================================================
+26/12/19 19:55:52 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/19 19:55:52 INFO ResourceUtils: ==============================================================
+26/12/19 19:55:52 INFO SparkContext: Submitted application: arabic-quality-filter-1-cores
+26/12/19 19:55:52 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/19 19:55:52 INFO ResourceProfile: Limiting resource is cpu
+26/12/19 19:55:52 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/19 19:55:52 INFO SecurityManager: Changing view acls to: root
+26/12/19 19:55:52 INFO SecurityManager: Changing modify acls to: root
+26/12/19 19:55:52 INFO SecurityManager: Changing view acls groups to: 
+26/12/19 19:55:52 INFO SecurityManager: Changing modify acls groups to: 
+26/12/19 19:55:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/19 19:55:53 INFO Utils: Successfully started service 'sparkDriver' on port 37351.
+26/12/19 19:55:53 INFO SparkEnv: Registering MapOutputTracker
+26/12/19 19:55:53 INFO SparkEnv: Registering BlockManagerMaster
+26/12/19 19:55:53 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/19 19:55:53 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/19 19:55:53 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/19 19:55:53 INFO DiskBlockManager: Created local directory at /data/tmp/blockmgr-a66567ef-dfc1-4875-a526-484567b0e60e
+26/12/19 19:55:53 INFO MemoryStore: MemoryStore started with capacity 2.8 GiB
+26/12/19 19:55:53 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/19 19:55:53 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/19 19:55:53 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/19 19:55:53 INFO Executor: Starting executor ID driver on host ip-172-31-45-87.eu-north-1.compute.internal
+26/12/19 19:55:53 INFO Executor: OS info Linux, 6.18.65-133.195.amzn2023.x86_64, amd64
+26/12/19 19:55:53 INFO Executor: Java version 17.0.21.1
+26/12/19 19:55:53 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/19 19:55:53 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@797bae89 for default.
+26/12/19 19:55:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44323.
+26/12/19 19:55:53 INFO NettyBlockTransferService: Server created on ip-172-31-45-87.eu-north-1.compute.internal:44323
+26/12/19 19:55:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/19 19:55:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ip-172-31-45-87.eu-north-1.compute.internal, 44323, None)
+26/12/19 19:55:53 INFO BlockManagerMasterEndpoint: Registering block manager ip-172-31-45-87.eu-north-1.compute.internal:44323 with 2.8 GiB RAM, BlockManagerId(driver, ip-172-31-45-87.eu-north-1.compute.internal, 44323, None)
+26/12/19 19:55:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ip-172-31-45-87.eu-north-1.compute.internal, 44323, None)
+26/12/19 19:55:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ip-172-31-45-87.eu-north-1.compute.internal, 44323, None)
+26/12/19 19:55:54 INFO SingleEventLogFileWriter: Logging events to file:/data/events/local-1797710153788.inprogress
+{"lines": 12596804, "distinct": 5501990, "characters": 3890557958, "len_ge_50": 9034247, "arabic_ge_50pct": 12158598, "digits_le_20pct": 12401606, "no_url": 12571562, "kept": 4542705, "cores": 1, "seconds": 463.7, "files": 1, "spark": "3.5.3"}
++ aws s3 cp out-1-1.json s3://fw2-arb-sample-110936969125/results-spark-27gb/ --region eu-north-1
+Completed 243 Bytes/243 Bytes (3.6 KiB/s) with 1 file(s) remainingupload: ./out-1-1.json to s3://fw2-arb-sample-110936969125/results-spark-27gb/out-1-1.json
++ aws s3 cp events s3://fw2-arb-sample-110936969125/results-spark-27gb/events/ --recursive --region eu-north-1 --only-show-errors
++ up
++ aws s3 cp /var/log/spark27.log s3://fw2-arb-sample-110936969125/logs-27gb/spark-1-cores.log --region eu-north-1 --only-show-errors
++ for n in 1 2 ${#P[@]}
++ echo 3
++ spark-submit --master 'local[1]' --driver-memory 5g --conf spark.local.dir=/data/tmp --conf spark.eventLog.enabled=true --conf spark.eventLog.dir=file:/data/events spark_filter.py 1 5g out-1-2.json parts/p00 parts/p01
+26/12/19 20:03:44 INFO SparkContext: Running Spark version 3.5.3
+26/12/19 20:03:44 INFO SparkContext: OS info Linux, 6.18.65-133.195.amzn2023.x86_64, amd64
+26/12/19 20:03:44 INFO SparkContext: Java version 17.0.21.1
+26/12/19 20:03:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/19 20:03:44 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in mesos/standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/19 20:03:44 INFO ResourceUtils: ==============================================================
+26/12/19 20:03:44 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/19 20:03:44 INFO ResourceUtils: ==============================================================
+26/12/19 20:03:44 INFO SparkContext: Submitted application: arabic-quality-filter-1-cores
+26/12/19 20:03:44 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/19 20:03:44 INFO ResourceProfile: Limiting resource is cpu
+26/12/19 20:03:44 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/19 20:03:44 INFO SecurityManager: Changing view acls to: root
+26/12/19 20:03:44 INFO SecurityManager: Changing modify acls to: root
+26/12/19 20:03:44 INFO SecurityManager: Changing view acls groups to: 
+26/12/19 20:03:44 INFO SecurityManager: Changing modify acls groups to: 
+26/12/19 20:03:44 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/12/19 20:03:45 INFO Utils: Successfully started service 'sparkDriver' on port 34769.
+26/12/19 20:03:45 INFO SparkEnv: Registering MapOutputTracker
+26/12/19 20:03:45 INFO SparkEnv: Registering BlockManagerMaster
+26/12/19 20:03:45 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/19 20:03:45 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/19 20:03:45 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/19 20:03:45 INFO DiskBlockManager: Created local directory at /data/tmp/blockmgr-f44b13e9-8801-474e-92d0-ec112529a9d2
+26/12/19 20:03:45 INFO MemoryStore: MemoryStore started with capacity 2.8 GiB
+26/12/19 20:03:45 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/19 20:03:45 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/19 20:03:45 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/19 20:03:45 INFO Executor: Starting executor ID driver on host ip-172-31-45-87.eu-north-1.compute.internal
+26/12/19 20:03:45 INFO Executor: OS info Linux, 6.18.65-133.195.amzn2023.x86_64, amd64
+26/12/19 20:03:45 INFO Executor: Java version 17.0.21.1
+26/12/19 20:03:45 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/19 20:03:45 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@797bae89 for default.
+26/12/19 20:03:45 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39401.
+26/12/19 20:03:45 INFO NettyBlockTransferService: Server created on ip-172-31-45-87.eu-north-1.compute.internal:39401
+26/12/19 20:03:45 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/19 20:03:45 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ip-172-31-45-87.eu-north-1.compute.internal, 39401, None)
+26/12/19 20:03:45 INFO BlockManagerMasterEndpoint: Registering block manager ip-172-31-45-87.eu-north-1.compute.internal:39401 with 2.8 GiB RAM, BlockManagerId(driver, ip-172-31-45-87.eu-north-1.compute.internal, 39401, None)
+26/12/19 20:03:45 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ip-172-31-45-87.eu-north-1.compute.internal, 39401, None)
+26/12/19 20:03:45 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ip-172-31-45-87.eu-north-1.compute.internal, 39401, None)
+26/12/19 20:03:46 INFO SingleEventLogFileWriter: Logging events to file:/data/events/local-1797710625622.inprogress
+{"lines": 35581209, "distinct": 18702261, "characters": 7736092503, "len_ge_50": 25113899, "arabic_ge_50pct": 34253226, "digits_le_20pct": 34422679, "no_url": 35539339, "kept": 16590791, "cores": 1, "seconds": 921.1, "files": 2, "spark": "3.5.3"}
++ aws s3 cp out-1-2.json s3://fw2-arb-sample-110936969125/results-spark-27gb/ --region eu-north-1
+Completed 246 Bytes/246 Bytes (4.5 KiB/s) with 1 file(s) remainingupload: ./out-1-2.json to s3://fw2-arb-sample-110936969125/results-spark-27gb/out-1-2.json
++ aws s3 cp events s3://fw2-arb-sample-110936969125/results-spark-27gb/events/ --recursive --region eu-north-1 --only-show-errors
++ up
++ aws s3 cp /var/log/spark27.log s3://fw2-arb-sample-110936969125/logs-27gb/spark-1-cores.log --region eu-north-1 --only-show-errors
