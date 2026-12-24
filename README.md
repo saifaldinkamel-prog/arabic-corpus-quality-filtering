@@ -1,8 +1,36 @@
 # Arabic Text Corpus Quality Filtering at Scale on AWS
 
-CS455 Big Data Analytics, MSA University. Supervised by Dr. Rabab Nabawy.
+Measures and filters the quality of 27.85 GB of Arabic text on AWS, then tests whether trained models beat a simple rule.
 
-Dataset: first 27.85 GB of [ARABIC-RAW-TEXT](https://huggingface.co/datasets/riotu-lab/ARABIC-RAW-TEXT), stored in
+[Live dashboard](https://arabic-corpus-dashboard-110936969125.s3.eu-north-1.amazonaws.com/dashboard.html) · [Report](report/Arabic_Corpus_Quality_Filtering_Report.pdf) · [Demo video](demo/Arabic_Corpus_Quality_Filtering_Demo.mp4)
+
+![Share of lines that pass each rule](presentation/charts/filter_pass_rates.png)
+
+## Results
+
+| Measure | Result |
+|---|---|
+| Lines analysed | 83.1 million |
+| Characters | 15.5 billion |
+| Exact repeated lines | 31.7% |
+| Lines that pass all five rules | 53.5 million (64.5%) |
+| Run time on one EC2 server | 1,970 seconds |
+
+A line passes if it has at least 50 characters, at least 50% Arabic script, at most 20% digits, no link, and is not a repeat.
+
+| Model (200,000 test lines) | F1 | ROC AUC |
+|---|---|---|
+| Baseline: length rule only | 0.9962 | 0.9864 |
+| Logistic regression | 0.9880 | 0.9913 |
+| Gradient-boosted trees | 0.9999 | 1.0000 |
+
+The labels come from the quality rules, so these scores show how well a model learns the rules, not human judgement.
+
+**Built with:** Python, PySpark, scikit-learn, Docker, Amazon S3 and EC2
+
+## Dataset
+
+The first 27.85 GB of [ARABIC-RAW-TEXT](https://huggingface.co/datasets/riotu-lab/ARABIC-RAW-TEXT) (49.25 GB), stored in
 `s3://fw2-arb-sample-110936969125/arabic-raw-text/combined.txt` (eu-north-1).
 
 ## Files
@@ -65,4 +93,7 @@ pip install matplotlib arabic-reshaper python-bidi
 python presentation/make_charts.py results-27gb presentation/charts
 ```
 
-Dashboard: https://arabic-corpus-dashboard-110936969125.s3.eu-north-1.amazonaws.com/dashboard.html
+## Team
+
+Serageldin Mohamed, Mahmoud Hossam and Seifeldin Kamel.
+Project for the Big Data Analytics course (CS455) at MSA University, supervised by Dr. Rabab Nabawy.
